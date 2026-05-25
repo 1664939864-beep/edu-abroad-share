@@ -1,0 +1,1369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26fall 教育方向申研分享</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+  :root {
+    --bg: #faf8f4;
+    --surface: #ffffff;
+    --surface-2: #f4f0e8;
+    --accent: #c8501a;
+    --accent-2: #e8845c;
+    --accent-light: #fdf0eb;
+    --ink: #1a1410;
+    --ink-2: #4a3f35;
+    --ink-3: #8a7a6e;
+    --border: #e8e0d4;
+    --green: #2d6a4f;
+    --green-light: #ebf7f2;
+    --blue: #1a4b7a;
+    --blue-light: #eaf2fb;
+    --gold: #b8860b;
+    --gold-light: #fdf8e8;
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 20px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Noto Sans SC', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 3px; }
+
+  /* ─── PROGRESS BAR ─── */
+  #progress-bar {
+    position: fixed; top: 0; left: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    width: 0%; z-index: 1000;
+    transition: width 0.1s linear;
+    box-shadow: 0 0 8px var(--accent-2);
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+    background: rgba(250,248,244,0.88);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    transition: box-shadow 0.3s var(--ease-out-quart);
+  }
+  nav.scrolled { box-shadow: 0 4px 20px rgba(26,20,16,0.08); }
+  .nav-logo {
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+  .nav-links {
+    display: flex; gap: 6px; list-style: none;
+  }
+  .nav-links a {
+    font-size: 12px;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 20px;
+    transition: all 0.2s var(--ease-out-quart);
+    white-space: nowrap;
+  }
+  .nav-links a:hover {
+    background: var(--accent-light);
+    color: var(--accent);
+  }
+  .nav-links a.active {
+    background: var(--accent);
+    color: white;
+  }
+
+  /* ─── SECTIONS ─── */
+  .section {
+    min-height: 100vh;
+    padding: 100px 40px 80px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+  .section-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* ─── HERO ─── */
+  #hero {
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(200,80,26,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(45,106,79,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 500;
+    color: var(--accent);
+    background: var(--accent-light);
+    border: 1px solid rgba(200,80,26,0.2);
+    padding: 4px 14px; border-radius: 20px;
+    margin-bottom: 24px;
+    opacity: 0; transform: translateY(16px);
+    animation: reveal 0.6s 0.1s var(--ease-out-expo) forwards;
+  }
+  .hero-tag::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    animation: pulse-dot 2s infinite;
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+  .hero-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(36px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .hero-title .highlight {
+    color: var(--accent);
+    position: relative;
+    display: inline-block;
+  }
+  .hero-title .highlight::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 0; right: 0;
+    height: 6px;
+    background: rgba(200,80,26,0.15);
+    border-radius: 3px;
+    transform: scaleX(0); transform-origin: left;
+    animation: underline-reveal 0.5s 0.9s var(--ease-out-expo) forwards;
+  }
+  @keyframes underline-reveal { to { transform: scaleX(1); } }
+
+  .hero-sub {
+    font-size: 17px; color: var(--ink-2);
+    max-width: 560px;
+    margin-bottom: 40px;
+    opacity: 0; transform: translateY(16px);
+    animation: reveal 0.6s 0.4s var(--ease-out-expo) forwards;
+  }
+  .hero-cards {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    opacity: 0; transform: translateY(16px);
+    animation: reveal 0.6s 0.6s var(--ease-out-expo) forwards;
+  }
+  .hero-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 16px 22px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out-quart);
+    text-decoration: none; color: inherit;
+  }
+  .hero-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(26,20,16,0.1);
+    border-color: var(--accent-2);
+  }
+  .hero-card .icon {
+    font-size: 22px; width: 40px; height: 40px;
+    background: var(--accent-light);
+    border-radius: var(--r-sm);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+  .hero-card:hover .icon { transform: scale(1.1) rotate(-5deg); }
+  .hero-card .label { font-size: 13px; font-weight: 500; color: var(--ink-2); }
+  .hero-card .num {
+    font-size: 20px; font-weight: 700; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ─── SECTION HEADER ─── */
+  .section-badge {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(26px, 4vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .section-desc {
+    font-size: 15px;
+    color: var(--ink-3);
+    max-width: 580px;
+    margin-bottom: 48px;
+  }
+
+  /* ─── REVEAL ANIMATION ─── */
+  @keyframes reveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── SECTION: POSITIONING ─── */
+  #positioning { background: #fff; }
+
+  .gpa-visual {
+    display: flex; gap: 32px; align-items: flex-end;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .gpa-bar-wrap {
+    flex: 1; min-width: 220px;
+  }
+  .gpa-label {
+    font-size: 13px; color: var(--ink-3); margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .gpa-bar {
+    height: 10px; background: var(--surface-2);
+    border-radius: 5px; overflow: hidden;
+    position: relative;
+  }
+  .gpa-fill {
+    height: 100%; border-radius: 5px;
+    transition: width 1.2s var(--ease-out-expo);
+    width: 0;
+    position: relative;
+  }
+  .gpa-fill.low { background: linear-gradient(90deg, #e8845c, #c8501a); }
+  .gpa-fill.target { background: linear-gradient(90deg, #2d9f6e, #1a6b4a); }
+  .gpa-fill::after {
+    content: attr(data-val);
+    position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+    font-size: 10px; font-weight: 700; color: white;
+    white-space: nowrap;
+  }
+  .gpa-number {
+    font-size: clamp(48px, 8vw, 80px);
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .gpa-unit { font-size: 16px; color: var(--ink-3); margin-top: 4px; }
+
+  .tip-list {
+    list-style: none;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .tip-item {
+    background: var(--surface-2);
+    border-radius: var(--r-md);
+    padding: 20px 24px;
+    border-left: 4px solid var(--accent);
+    transition: all 0.25s var(--ease-out-quart);
+    cursor: default;
+  }
+  .tip-item:hover {
+    transform: translateX(4px);
+    background: var(--accent-light);
+    border-left-color: var(--accent);
+  }
+  .tip-item-icon { font-size: 20px; margin-bottom: 10px; }
+  .tip-item-title { font-weight: 600; font-size: 14px; color: var(--ink); margin-bottom: 6px; }
+  .tip-item-body { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  /* ─── SECTION: PROGRAMS ─── */
+  #programs { background: var(--bg); }
+
+  .programs-tabs {
+    display: flex; gap: 8px; margin-bottom: 32px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 8px 20px; border-radius: 24px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    font-size: 13px; font-weight: 500; color: var(--ink-2);
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-quart);
+  }
+  .tab-btn:hover { border-color: var(--accent-2); color: var(--accent); background: var(--accent-light); }
+  .tab-btn.active {
+    background: var(--accent); border-color: var(--accent);
+    color: white; box-shadow: 0 3px 12px rgba(200,80,26,0.3);
+  }
+
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  .program-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+  .program-card {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 22px 24px;
+    transition: all 0.25s var(--ease-out-quart);
+    position: relative; overflow: hidden;
+    cursor: default;
+  }
+  .program-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+  .program-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,20,16,0.1); border-color: transparent; }
+  .program-card:hover::before { transform: scaleX(1); }
+  .program-tag {
+    display: inline-block;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px; border-radius: 12px;
+    margin-bottom: 12px;
+  }
+  .tag-aiet { background: var(--blue-light); color: var(--blue); }
+  .tag-med { background: var(--green-light); color: var(--green); }
+  .tag-lst { background: var(--gold-light); color: var(--gold); }
+  .tag-gov { background: rgba(100,60,150,0.1); color: #643c96; }
+  .program-name { font-weight: 700; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+  .program-full { font-size: 12px; color: var(--ink-3); margin-bottom: 12px; font-style: italic; }
+  .program-desc { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+  .program-schools {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .school-pill {
+    font-size: 11px; color: var(--ink-3);
+    background: var(--surface-2);
+    padding: 3px 8px; border-radius: 10px;
+    transition: all 0.2s;
+  }
+  .school-pill:hover { background: var(--accent-light); color: var(--accent); }
+
+  .gov-note {
+    background: var(--gold-light);
+    border: 1.5px solid rgba(184,134,11,0.2);
+    border-radius: var(--r-md);
+    padding: 20px 24px;
+    margin-top: 20px;
+    display: flex; gap: 16px;
+  }
+  .gov-note-icon { font-size: 24px; flex-shrink: 0; }
+  .gov-note-title { font-weight: 600; font-size: 14px; color: var(--gold); margin-bottom: 4px; }
+  .gov-note-body { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+
+  /* ─── SECTION: BACKGROUND ─── */
+  #background { background: #fff; }
+
+  .timeline {
+    position: relative; padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 10px; top: 0; bottom: 0;
+    width: 2px; background: var(--border);
+  }
+  .timeline-item {
+    position: relative; margin-bottom: 40px;
+  }
+  .timeline-dot {
+    position: absolute; left: -28px; top: 4px;
+    width: 18px; height: 18px;
+    background: var(--surface);
+    border: 3px solid var(--accent);
+    border-radius: 50%;
+    transition: all 0.25s var(--ease-out-expo);
+    z-index: 1;
+  }
+  .timeline-item:hover .timeline-dot {
+    background: var(--accent);
+    transform: scale(1.3);
+    box-shadow: 0 0 0 4px var(--accent-light);
+  }
+  .timeline-date {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    color: var(--accent); text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .timeline-title { font-weight: 700; font-size: 17px; color: var(--ink); margin-bottom: 8px; }
+  .timeline-body { font-size: 14px; color: var(--ink-2); line-height: 1.7; }
+
+  .callout {
+    background: var(--accent-light);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: 13px; color: var(--ink-2); line-height: 1.7;
+    transition: all 0.25s var(--ease-out-quart);
+  }
+  .callout:hover {
+    background: rgba(200,80,26,0.08);
+    padding-left: 24px;
+  }
+  .callout strong { color: var(--accent); }
+
+  .steps-list {
+    list-style: none; counter-reset: steps;
+  }
+  .steps-list li {
+    counter-increment: steps;
+    position: relative;
+    padding-left: 52px;
+    margin-bottom: 20px;
+    font-size: 14px; color: var(--ink-2); line-height: 1.7;
+  }
+  .steps-list li::before {
+    content: counter(steps);
+    position: absolute; left: 0; top: 0;
+    width: 34px; height: 34px;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+  .steps-list li:hover::before { transform: scale(1.1) rotate(-8deg); }
+
+  .intern-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+  }
+  .intern-col {
+    background: var(--surface-2);
+    border-radius: var(--r-md);
+    padding: 24px;
+    transition: all 0.25s var(--ease-out-quart);
+  }
+  .intern-col:hover { background: var(--accent-light); }
+  .intern-col-icon { font-size: 28px; margin-bottom: 12px; }
+  .intern-col-title { font-weight: 700; font-size: 15px; color: var(--ink); margin-bottom: 10px; }
+  .intern-col-list { list-style: none; }
+  .intern-col-list li {
+    font-size: 13px; color: var(--ink-2); line-height: 1.6;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(26,20,16,0.06);
+    display: flex; align-items: flex-start; gap: 8px;
+  }
+  .intern-col-list li::before { content: '→'; color: var(--accent); flex-shrink: 0; }
+
+  .hr-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-light);
+    border: 1px solid rgba(45,106,79,0.2);
+    color: var(--green);
+    font-size: 12px; font-weight: 600;
+    padding: 6px 14px; border-radius: 20px;
+    margin-top: 12px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out-quart);
+  }
+  .hr-badge:hover {
+    background: var(--green);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(45,106,79,0.3);
+  }
+
+  /* ─── SECTION: SEMI-DIY ─── */
+  #semidiy { background: var(--bg); }
+
+  .cost-display {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    margin-bottom: 40px;
+  }
+  .cost-card {
+    flex: 1; min-width: 180px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    padding: 24px;
+    text-align: center;
+    transition: all 0.25s var(--ease-out-quart);
+    position: relative; overflow: hidden;
+  }
+  .cost-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0); transform-origin: center;
+    transition: transform 0.3s var(--ease-out-expo);
+  }
+  .cost-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(26,20,16,0.08); }
+  .cost-card:hover::after { transform: scaleX(1); }
+  .cost-icon { font-size: 26px; margin-bottom: 10px; }
+  .cost-label { font-size: 12px; color: var(--ink-3); margin-bottom: 6px; }
+  .cost-amount {
+    font-size: 28px; font-weight: 700; color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .cost-amount .currency { font-size: 16px; color: var(--ink-2); }
+  .cost-note { font-size: 11px; color: var(--ink-3); margin-top: 6px; }
+
+  .workflow-steps {
+    display: flex; gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-bottom: 32px;
+  }
+  .wf-step {
+    flex: 1; min-width: 140px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-sm);
+    padding: 20px 18px;
+    text-align: center;
+    position: relative;
+    transition: all 0.25s var(--ease-out-quart);
+    margin-right: 2px;
+  }
+  .wf-step:hover {
+    background: var(--accent-light);
+    border-color: var(--accent-2);
+    transform: translateY(-3px);
+    z-index: 1;
+  }
+  .wf-step::after {
+    content: '→';
+    position: absolute; right: -14px; top: 50%; transform: translateY(-50%);
+    color: var(--ink-3); font-size: 14px; z-index: 2;
+    pointer-events: none;
+  }
+  .wf-step:last-child::after { display: none; }
+  .wf-num {
+    display: inline-block;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: white; font-size: 11px; font-weight: 700;
+    border-radius: 50%; line-height: 24px;
+    margin-bottom: 8px;
+  }
+  .wf-label { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .wf-sub { font-size: 11px; color: var(--ink-3); line-height: 1.5; }
+
+  /* ─── SECTION: QA ─── */
+  #qa { background: #fff; }
+
+  .qa-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  .qa-card {
+    background: var(--surface-2);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    transition: all 0.25s var(--ease-out-quart);
+    cursor: pointer;
+  }
+  .qa-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(26,20,16,0.09); }
+  .qa-header {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .qa-icon { font-size: 20px; width: 36px; height: 36px;
+    background: var(--accent-light);
+    border-radius: var(--r-sm); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.25s var(--ease-out-expo);
+  }
+  .qa-card:hover .qa-icon { transform: scale(1.1); }
+  .qa-q { font-weight: 600; font-size: 14px; color: var(--ink); }
+  .qa-body { padding: 16px 20px; font-size: 13px; color: var(--ink-2); line-height: 1.7; }
+  .qa-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .qa-chip {
+    font-size: 11px; color: var(--accent);
+    background: var(--accent-light);
+    padding: 3px 10px; border-radius: 12px;
+    border: 1px solid rgba(200,80,26,0.15);
+  }
+
+  /* ─── SECTION: CLOSING ─── */
+  #closing {
+    background: var(--ink);
+    color: white;
+    min-height: 60vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .closing-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(200,80,26,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .closing-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(32px, 5vw, 56px);
+    font-weight: 700; color: white;
+    margin-bottom: 20px;
+  }
+  .closing-title .accent { color: var(--accent-2); }
+  .closing-sub { font-size: 16px; color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto 36px; }
+  .closing-contact {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--r-md);
+    padding: 12px 20px;
+    font-size: 14px; color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: all 0.25s var(--ease-out-quart);
+  }
+  .contact-item:hover {
+    background: rgba(255,255,255,0.15);
+    border-color: rgba(255,255,255,0.3);
+    transform: translateY(-2px);
+    color: white;
+  }
+
+  /* ─── SCREENSHOTS ─── */
+  .screenshots-strip {
+    display: flex; gap: 16px; flex-wrap: wrap;
+    margin: 32px 0;
+  }
+  .screenshot-item {
+    flex: 1; min-width: 220px; max-width: 360px;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26,20,16,0.08);
+    transition: all 0.3s var(--ease-out-quart);
+    cursor: default;
+  }
+  .screenshot-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 32px rgba(26,20,16,0.14);
+    border-color: var(--accent-2);
+  }
+  .screenshot-item img {
+    width: 100%; height: 160px; object-fit: cover; object-position: top;
+    display: block;
+    border-bottom: 1px solid var(--border);
+  }
+  .screenshot-label {
+    padding: 10px 14px;
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .screenshot-label::before { content: '🔗'; }
+
+  .semidiy-img-wrap {
+    margin: 24px 0;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(26,20,16,0.08);
+    max-width: 520px;
+  }
+  .semidiy-img-wrap img {
+    width: 100%; display: block;
+  }
+  .semidiy-img-caption {
+    padding: 10px 16px;
+    font-size: 12px; color: var(--ink-3);
+    border-top: 1px solid var(--border);
+  }
+
+  /* ─── DIVIDER ─── */
+  .divider {
+    width: 48px; height: 3px;
+    background: var(--accent);
+    border-radius: 2px;
+    margin-bottom: 32px;
+  }
+
+  /* ─── REDUCED MOTION ─── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 680px) {
+    .section { padding: 90px 20px 60px; }
+    .intern-grid { grid-template-columns: 1fr; }
+    .workflow-steps { flex-direction: column; }
+    .wf-step::after { display: none; }
+    nav { padding: 0 16px; }
+    .nav-links { display: none; }
+    .hero-cards { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-logo">26fall 教育申研</div>
+  <ul class="nav-links">
+    <li><a href="#hero" class="active">首页</a></li>
+    <li><a href="#positioning">定位</a></li>
+    <li><a href="#programs">项目</a></li>
+    <li><a href="#background">背景提升</a></li>
+    <li><a href="#semidiy">半DIY</a></li>
+    <li><a href="#qa">Q&A</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="section" id="hero">
+  <div class="hero-bg"></div>
+  <div class="section-inner">
+    <div class="hero-tag">26fall 留学分享会</div>
+    <h1 class="hero-title">
+      教育方向申研<br>
+      <span class="highlight">怎么提升背景</span><br>
+      及半DIY上岸
+    </h1>
+    <p class="hero-sub">
+      低均分不代表没机会。<br>
+      分享从信息检索、项目选择、背景积累到半DIY申请的完整路径。
+    </p>
+    <div class="hero-cards">
+      <a class="hero-card" href="#positioning">
+        <div class="icon">🎯</div>
+        <div>
+          <div class="label">第一节</div>
+          <div class="num">低均分定位</div>
+        </div>
+      </a>
+      <a class="hero-card" href="#programs">
+        <div class="icon">🏫</div>
+        <div>
+          <div class="label">第二节</div>
+          <div class="num">项目清单</div>
+        </div>
+      </a>
+      <a class="hero-card" href="#background">
+        <div class="icon">🌱</div>
+        <div>
+          <div class="label">第三节</div>
+          <div class="num">背景提升</div>
+        </div>
+      </a>
+      <a class="hero-card" href="#semidiy">
+        <div class="icon">📝</div>
+        <div>
+          <div class="label">第四节</div>
+          <div class="num">半DIY攻略</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ POSITIONING ═══════════════ -->
+<section class="section" id="positioning">
+  <div class="section-inner">
+    <p class="section-badge reveal">Section 01</p>
+    <h2 class="section-title reveal reveal-delay-1">专业信息 list — 从检索到整理</h2>
+    <p class="section-desc reveal reveal-delay-2">
+      申请的第一步不是「我要去哪」，而是「我知道有哪些选项」。信息差是最容易解决的差距。
+    </p>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <!-- 截图展示区 -->
+    <div class="screenshots-strip reveal reveal-delay-2">
+      <div class="screenshot-item">
+        <img src="doc_images/image1.png" alt="专业检索网站截图1" loading="lazy">
+        <div class="screenshot-label">院校官网 Program List 检索</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="doc_images/image2.png" alt="专业检索网站截图2" loading="lazy">
+        <div class="screenshot-label">教育类专业整理示例</div>
+      </div>
+      <div class="screenshot-item">
+        <img src="doc_images/image3.png" alt="专业检索网站截图3" loading="lazy">
+        <div class="screenshot-label">项目清单对比工具</div>
+      </div>
+    </div>
+
+    <ul class="tip-list">
+      <li class="tip-item reveal reveal-delay-1">
+        <div class="tip-item-icon">🔍</div>
+        <div class="tip-item-title">第一步：进每所学校官网看 Program List</div>
+        <div class="tip-item-body">不要只靠中介或攻略帖，直接进目标院校官网，找到 Postgraduate Programs / Graduate Studies，用关键词「Education / TESOL / Language」自己筛。每所学校可以找出 2–5 个匹配方向。</div>
+      </li>
+      <li class="tip-item reveal reveal-delay-2">
+        <div class="tip-item-icon">📋</div>
+        <div class="tip-item-title">第二步：建表格整理项目 list</div>
+        <div class="tip-item-body">用 Excel / 飞书表格记录：学校名、项目名、均分要求、语言要求（雅思分数线）、申请截止日期、学费、奖学金情况、备注。信息越全，后续选校越有底气。</div>
+      </li>
+      <li class="tip-item reveal reveal-delay-3">
+        <div class="tip-item-icon">⚖️</div>
+        <div class="tip-item-title">第三步：分梯度选校</div>
+        <div class="tip-item-body">冲刺 2–3 所（达不到硬要求但材料可能弥补）/ 匹配 3–4 所（各项指标基本符合）/ 保底 2–3 所（稳拿offer）。低均分申请人要多申匹配和保底，不要all-in冲刺。</div>
+      </li>
+      <li class="tip-item reveal reveal-delay-4">
+        <div class="tip-item-icon">💡</div>
+        <div class="tip-item-title">小红书 + 留学版块是好朋友</div>
+        <div class="tip-item-body">用「项目名 + 录取 / offer」关键词搜小红书，能找到真实案例——均分多少、雅思多少、实习背景如何。这些一手信息比任何排名参考价值都高。</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════ PROGRAMS ═══════════════ -->
+<section class="section" id="programs">
+  <div class="section-inner">
+    <p class="section-badge reveal">Section 02</p>
+    <h2 class="section-title reveal reveal-delay-1">教育方向项目分享</h2>
+    <p class="section-desc reveal reveal-delay-2">
+      26fall 我实际搜索整理的教育类 MA 项目，以及如果想考编需要对应的专业方向。
+    </p>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="programs-tabs reveal reveal-delay-3">
+      <button class="tab-btn active" onclick="switchTab('abroad')">🌏 留学申请项目</button>
+      <button class="tab-btn" onclick="switchTab('gov')">🏛️ 考编专业方向</button>
+    </div>
+
+    <!-- 留学项目 -->
+    <div class="tab-content active" id="tab-abroad">
+      <div class="program-grid">
+
+        <div class="program-card reveal reveal-delay-1">
+          <div class="program-tag tag-aiet">港教大</div>
+          <div class="program-name">AIET</div>
+          <div class="program-full">AI in Education Technology</div>
+          <div class="program-desc">
+            香港教育大学。结合人工智能与教学设计，注重 EdTech 工具开发与学习分析。适合对技术感兴趣、想走教育科技方向的申请人。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">EdUHK 香港教育大学</span>
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-2">
+          <div class="program-tag tag-med">港中文</div>
+          <div class="program-name">MEd</div>
+          <div class="program-full">Master of Education</div>
+          <div class="program-desc">
+            香港中文大学教育学硕士。覆盖面广，可细分课程与教学、教育政策、比较教育等方向。港中文 MEd 对均分要求相对灵活，重视整体申请材料。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">CUHK 香港中文大学</span>
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-3">
+          <div class="program-tag tag-lst">南洋理工</div>
+          <div class="program-name">LST</div>
+          <div class="program-full">Language Studies</div>
+          <div class="program-desc">
+            南洋理工大学语言研究方向。语言教育、第二语言习得为主。NTU 品牌强，适合想在教育 + 语言学交叉方向发展的同学。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">NTU 南洋理工大学</span>
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-1">
+          <div class="program-tag" style="background:rgba(200,80,26,0.1);color:var(--accent);">TESOL</div>
+          <div class="program-name">TESOL</div>
+          <div class="program-full">Teaching English to Speakers of Other Languages</div>
+          <div class="program-desc">
+            各大院校均有开设，是教育类申请的热门方向之一。同时也是考编英语学科专业组的认可专业，一专两用。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">HKU</span>
+            <span class="school-pill">CUHK</span>
+            <span class="school-pill">Leeds</span>
+            <span class="school-pill">Warwick</span>
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-2">
+          <div class="program-tag" style="background:rgba(26,75,122,0.1);color:var(--blue);">ES</div>
+          <div class="program-name">English Studies</div>
+          <div class="program-full">英语研究</div>
+          <div class="program-desc">
+            英语语言文学方向，部分院校归属于 Education Faculty。毕业后路径广——可继续深造做学术，也可对接教师编制岗位。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">HKBU</span>
+            <span class="school-pill">CityU HK</span>
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-3">
+          <div class="program-tag" style="background:rgba(45,106,79,0.1);color:var(--green);">更多</div>
+          <div class="program-name">其他可匹配方向</div>
+          <div class="program-full">Translation / Linguistics / Applied Linguistics</div>
+          <div class="program-desc">
+            翻译、语言学、应用语言学等方向也在我们可以匹配的范围内。具体要在各院校官网 Program List 自己查询，每所学校叫法不一。
+          </div>
+          <div class="program-schools">
+            <span class="school-pill">各院校官网自查</span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="callout reveal" style="margin-top: 24px;">
+        💡 <strong>清单整理建议：</strong>以上只是我个人 26fall 实际搜索整理过的代表方向，实际可选项非常多。建议用 Excel / 飞书建「项目追踪表」，字段包括：项目名 / 均分要求 / 雅思要求 / 截止日期 / 学费 / 奖学金 / 备注。
+      </div>
+    </div>
+
+    <!-- 考编方向 -->
+    <div class="tab-content" id="tab-gov">
+      <div class="program-grid">
+        <div class="program-card reveal reveal-delay-1">
+          <div class="program-tag tag-gov">TESOL</div>
+          <div class="program-name">Teaching English to Speakers of Other Languages</div>
+          <div class="program-full">对外英语教学</div>
+          <div class="program-desc">
+            考编英语学科专业组的认可专业之一。很多省市的公立学校英语教职岗位明确接受 TESOL 方向，认证后可直接对应编制要求。
+          </div>
+        </div>
+
+        <div class="program-card reveal reveal-delay-2">
+          <div class="program-tag tag-gov">ES</div>
+          <div class="program-name">English Studies / Education Studies</div>
+          <div class="program-full">英语研究 / 教育学</div>
+          <div class="program-desc">
+            教师编、教育系统管理岗的通用方向。部分岗位要求「教育学」或「英语语言文学」学科背景，ES 方向的学历可直接对应。选校时注意国内留服认证。
+          </div>
+        </div>
+      </div>
+
+      <div class="gov-note reveal reveal-delay-3">
+        <div class="gov-note-icon">⚠️</div>
+        <div>
+          <div class="gov-note-title">考编前必看：怎么确认专业是否符合</div>
+          <div class="gov-note-body">
+            ① 查考编英语学科专业组的专业目录；② 搜小红书「XX 专业 + 留服认证 + 教师编」，看真实案例；③ 国内认证走 CSSD（教育部学历认证），确认目标院校是否在认证名单内，<strong>选校时就要同步确认，避免毕业后认证受阻</strong>。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ BACKGROUND ═══════════════ -->
+<section class="section" id="background">
+  <div class="section-inner">
+    <p class="section-badge reveal">Section 03</p>
+    <h2 class="section-title reveal reveal-delay-1">我个人的背景提升路径</h2>
+    <p class="section-desc reveal reveal-delay-2">
+      我从 4 月开始布局，8 月开始实习，申请时还在实习中——开了一封「在职证明」。这些都是有目的地积累出来的。
+    </p>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="timeline">
+
+      <!-- 实习 -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">背景积累 · 实习篇</div>
+        <div class="timeline-title">🏢 有目的地找实习</div>
+        <div class="timeline-body">
+          实习的双重价值：<strong>① 真实工作经验，证明执行力</strong>；<strong>② 接触资深上级，获得高质量推荐信来源</strong>。
+        </div>
+
+        <div class="intern-grid" style="margin-top: 20px;">
+          <div class="intern-col">
+            <div class="intern-col-icon">🏫</div>
+            <div class="intern-col-title">学院角度可以考虑</div>
+            <ul class="intern-col-list">
+              <li>幼儿园助教 / 实习老师</li>
+              <li>公立学校教学辅助</li>
+              <li>暑期支教 / 课后辅导</li>
+            </ul>
+          </div>
+          <div class="intern-col">
+            <div class="intern-col-icon">💼</div>
+            <div class="intern-col-title">校外 EdTech / 教学方向</div>
+            <ul class="intern-col-list">
+              <li>在线教育平台运营 / 教研</li>
+              <li>课程设计 / 内容研发</li>
+              <li>教育产品 / 用户增长</li>
+            </ul>
+            <div class="hr-badge">
+              👋 有兴趣的话找我发简历，我可以直接推给 HR
+            </div>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top: 16px;">
+          💡 <strong>推荐信小技巧：</strong>如果实习期间接触过比较资深的上级，可以找他/她写推荐信。通常是「自己起草好内容，找对方签字」——这在留学推荐信中非常普遍，没有任何问题。
+        </div>
+      </div>
+
+      <!-- 科研 -->
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">背景积累 · 科研篇</div>
+        <div class="timeline-title">🔬 我是怎么拿到 RA 经历 + SSCI 投递经历的</div>
+        <div class="timeline-body">
+          科研经历在教育类研究生申请中非常加分，尤其 Research-based 项目。我走的路径：
+        </div>
+        <ol class="steps-list" style="margin-top: 20px;">
+          <li>
+            <strong>前期铺垫——好好上课 + 勤思辨提问</strong><br>
+            前提是磁场对了：真的喜欢这位老师的上课内容和风格，老师也感觉得到你有成长潜力。
+          </li>
+          <li>
+            <strong>主动提出意向——用这个话术切入：</strong>
+            <div class="callout" style="margin-top: 10px;">
+              「老师，我有意向申请海外研究生，对您的研究方向也很想进一步探索，请问是否可以以助理的身份跟您学习？有任何基础的工作可以交给我做，比如数据清理，我也学一学积累积累经验……」
+            </div>
+            <span style="font-size:12px;color:var(--ink-3);">前提是老师觉得你靠谱、有成长潜力。</span>
+          </li>
+          <li>
+            <strong>参与过程——从基础工作做起</strong><br>
+            数据清洗、文献整理、问卷设计辅助、访谈记录……越做越深入，老师自然会给更核心的工作。
+          </li>
+          <li>
+            <strong>收尾——发表看缘分，推荐信稳拿</strong><br>
+            SSCI 投递不一定最终发表，但有投递经历本身就是申请材料。更重要的是：老师和你有过真实共事，写出来的推荐信可以从科研角度具体表扬，比泛泛的「是个好学生」有力度得多。
+          </li>
+        </ol>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ SEMI-DIY ═══════════════ -->
+<section class="section" id="semidiy">
+  <div class="section-inner">
+    <p class="section-badge reveal">Section 04</p>
+    <h2 class="section-title reveal reveal-delay-1">半DIY — 费用 & 操作路径</h2>
+    <p class="section-desc reveal reveal-delay-2">
+      半DIY ≠ 省事，工作量其实比较大。但比全包中介便宜，且能真正掌控每一步的节奏。
+    </p>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <!-- 费用 -->
+    <h3 style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:20px;" class="reveal">💰 我找到的半DIY参考费用</h3>
+    <div class="cost-display reveal">
+      <div class="cost-card">
+        <div class="cost-icon">📄</div>
+        <div class="cost-label">Personal Statement（PS）</div>
+        <div class="cost-amount"><span class="currency">¥</span>1500–2000</div>
+        <div class="cost-note">每篇定制，多篇通常打折</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">📋</div>
+        <div class="cost-label">简历 CV</div>
+        <div class="cost-amount"><span class="currency">¥</span>800</div>
+        <div class="cost-note">含格式优化 + 英文润色</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">📨</div>
+        <div class="cost-label">推荐信 RL</div>
+        <div class="cost-amount"><span class="currency">¥</span>500–800</div>
+        <div class="cost-note">视机构，多篇可打折</div>
+      </div>
+      <div class="cost-card">
+        <div class="cost-icon">🏷️</div>
+        <div class="cost-label">套餐优惠</div>
+        <div class="cost-amount">通常有</div>
+        <div class="cost-note">多篇 PS 一起谈更划算</div>
+      </div>
+    </div>
+
+    <!-- 文书老师截图 -->
+    <div class="semidiy-img-wrap reveal">
+      <img src="doc_images/image4.jpeg" alt="文书老师截图" loading="lazy">
+      <div class="semidiy-img-caption">📌 我后来用的文书老师——有意向可以加他了解，他可以直接告诉你费用和流程</div>
+    </div>
+
+    <!-- 工作流 -->
+    <h3 style="font-size:16px;font-weight:700;color:var(--ink);margin-bottom:20px;margin-top:36px;" class="reveal">🔄 半DIY 完整操作路径</h3>
+    <div class="workflow-steps reveal">
+      <div class="wf-step">
+        <div class="wf-num">1</div>
+        <div class="wf-label">考雅思</div>
+        <div class="wf-sub">语言成绩先行，决定可申范围</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">2</div>
+        <div class="wf-label">找 Program</div>
+        <div class="wf-sub">各校官网自查 + 整理清单</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">3</div>
+        <div class="wf-label">确定选校</div>
+        <div class="wf-sub">结合兴趣 / 职业发展 / 课程设计</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">4</div>
+        <div class="wf-label">找文书老师</div>
+        <div class="wf-sub">付钱写文书，自己逐字核查</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">5</div>
+        <div class="wf-label">推荐信</div>
+        <div class="wf-sub">找教授/上级，自拟初稿发给他们改好后打印扫描</div>
+      </div>
+      <div class="wf-step">
+        <div class="wf-num">6</div>
+        <div class="wf-label">网申上传</div>
+        <div class="wf-sub">开放后注册账号，整理材料逐项填写</div>
+      </div>
+    </div>
+
+    <div class="callout reveal">
+      ⚡ <strong>核心原则：</strong>半DIY 工作量其实相当大——从考雅思到最后跟进 offer，每一步都得自己掌控。文书是你的第一张脸，机构给的稿件只是起点，必须逐字逐句亲自确认后再提交。
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ Q&A ═══════════════ -->
+<section class="section" id="qa">
+  <div class="section-inner">
+    <p class="section-badge reveal">Section 05</p>
+    <h2 class="section-title reveal reveal-delay-1">Q&A 常见问题</h2>
+    <p class="section-desc reveal reveal-delay-2">
+      以下是大家最常问到的问题方向，提前整理在这里。
+    </p>
+    <div class="divider reveal reveal-delay-2"></div>
+
+    <div class="qa-grid">
+      <div class="qa-card reveal reveal-delay-1">
+        <div class="qa-header">
+          <div class="qa-icon">🗣️</div>
+          <div class="qa-q">雅思 — 考的时间 / 考前准备</div>
+        </div>
+        <div class="qa-body">
+          雅思分数直接决定你的选校范围，尽早备考。备考建议：先摸底，再针对性练弱项。听力精听而非只刷题；口语找 partner 对练或参加语言角。
+          <div class="qa-chips">
+            <span class="qa-chip">建议：提前3个月备考</span>
+            <span class="qa-chip">剑雅真题必做</span>
+            <span class="qa-chip">可问我备考经验</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card reveal reveal-delay-2">
+        <div class="qa-header">
+          <div class="qa-icon">📑</div>
+          <div class="qa-q">申请材料 — 需要准备哪些</div>
+        </div>
+        <div class="qa-body">
+          标准材料：成绩单 + 学历证明、语言成绩（雅思）、PS 个人陈述、CV 简历、2–3 封推荐信。部分项目需要 Writing Sample 或 Research Proposal，提前看清楚要求。
+          <div class="qa-chips">
+            <span class="qa-chip">提前3个月开始准备</span>
+            <span class="qa-chip">成绩单需认证</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card reveal reveal-delay-3">
+        <div class="qa-header">
+          <div class="qa-icon">💻</div>
+          <div class="qa-q">系统填写 — 网申流程怎么走</div>
+        </div>
+        <div class="qa-body">
+          每所学校的系统不同（如 Apply HKU、CUHK Online Application 等），注意提前注册账号。上传文件前确认格式要求（PDF 还是 Word）、推荐人邮箱是否填对。
+          <div class="qa-chips">
+            <span class="qa-chip">截止前1周提交</span>
+            <span class="qa-chip">推荐人邮箱必须准确</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card reveal reveal-delay-1">
+        <div class="qa-header">
+          <div class="qa-icon">💳</div>
+          <div class="qa-q">申请缴费 & 留位费</div>
+        </div>
+        <div class="qa-body">
+          申请费通常 100–250 港币 / 英镑不等，需境外支付卡。收到 offer 后留位费需在规定时间内缴纳（通常1–2万港币），<strong>不缴就默认放弃</strong>，注意截止时间。
+          <div class="qa-chips">
+            <span class="qa-chip">提前备好境外卡</span>
+            <span class="qa-chip">留位费一般不可退</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card reveal reveal-delay-2">
+        <div class="qa-header">
+          <div class="qa-icon">✉️</div>
+          <div class="qa-q">推荐信 — 怎么找推荐人</div>
+        </div>
+        <div class="qa-body">
+          通常2–3封：1封学术推荐（导师 / 上过的课的老师）+ 1–2封实习推荐。<strong>自己起草内容，找推荐人审阅签字</strong>是完全正常的做法。内容要有具体细节，避免泛泛而谈。
+          <div class="qa-chips">
+            <span class="qa-chip">学术+实习两路都要</span>
+            <span class="qa-chip">自拟草稿找老师确认</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="qa-card reveal reveal-delay-3">
+        <div class="qa-header">
+          <div class="qa-icon">🌟</div>
+          <div class="qa-q">低均分还有机会吗？</div>
+        </div>
+        <div class="qa-body">
+          有。均分不够时，重点发力：有说服力的 PS、高质量推荐信（尤其是科研老师写的）、有含金量的实习经历。很多教育类项目是「整体评估」，不是一票否决制。
+          <div class="qa-chips">
+            <span class="qa-chip">科研经历 >> 成绩</span>
+            <span class="qa-chip">针对项目定制 PS</span>
+            <span class="qa-chip">早申请更有优势</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ CLOSING ═══════════════ -->
+<section id="closing">
+  <div class="closing-bg"></div>
+  <div class="section-inner" style="text-align:center; position:relative; z-index:1;">
+    <div class="hero-tag" style="justify-content:center; margin: 0 auto 28px; width:fit-content;">
+      感谢收看 · 26fall 教育申研分享
+    </div>
+    <h2 class="closing-title">
+      申请是一场<br>
+      <span class="accent">有备而来</span>的旅程
+    </h2>
+    <p class="closing-sub">
+      信息差可以克服，背景可以积累，文书可以打磨。<br>
+      最重要的，是比别人早一步开始行动。
+    </p>
+    <div class="closing-contact">
+      <div class="contact-item">
+        <span>💬</span>
+        <span>分享后欢迎私戳我问问题</span>
+      </div>
+      <div class="contact-item">
+        <span>📋</span>
+        <span>想看我整理的完整项目清单？可联系获取</span>
+      </div>
+      <div class="contact-item">
+        <span>👩‍💼</span>
+        <span>EdTech 实习内推（发简历可直推 HR）</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+// ─── PROGRESS BAR ───
+const progressBar = document.getElementById('progress-bar');
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / total) * 100;
+  progressBar.style.width = pct + '%';
+});
+
+// ─── NAV SCROLL EFFECT ───
+const nav = document.getElementById('main-nav');
+const navLinks = nav.querySelectorAll('.nav-links a');
+const sections = document.querySelectorAll('section[id]');
+
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+
+  // Active link
+  let current = '';
+  sections.forEach(sec => {
+    const top = sec.offsetTop - 80;
+    if (window.scrollY >= top) current = sec.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// ─── REVEAL ON SCROLL ───
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => io.observe(el));
+
+// ─── TABS ───
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  // Re-trigger reveals
+  document.querySelectorAll('#tab-' + id + ' .reveal').forEach((el, i) => {
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.add('visible'), i * 80);
+  });
+}
+
+// Smooth scroll for hero cards
+document.querySelectorAll('.hero-card').forEach(card => {
+  card.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(card.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+</body>
+</html>
